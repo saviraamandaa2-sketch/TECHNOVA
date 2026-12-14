@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Peserta | TECHNOVA</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="participant">
+
+<header class="site-header">
+  <a class="brand" href="participant.html">
+    <span class="brand-mark">T</span>TECH<span>NOVA</span>
+  </a>
+
+  <button class="menu-toggle" aria-label="Buka menu">☰</button>
+
+  <!-- Isi menu dibuat otomatis oleh app.js -->
+  <nav class="main-nav"></nav>
+</header>
+
+<main class="dashboard wrap">
+
+  <div class="dashboard-welcome">
+    <div>
+      <div class="eyebrow">PARTICIPANT SPACE</div>
+      <h1><span id="greetText">Halo</span>, <span id="participantName">Peserta</span> 👋</h1>
+      <p>Pantau pesanan, tiket, dan jadwal workshop-mu di sini.</p>
+    </div>
+  </div>
+
+  <div class="summary-grid four" id="participantStats"></div>
+
+  <div class="dash-layout">
+
+    <div class="dash-main">
+
+      <div id="payNow"></div>
+      <div id="nextWorkshop"></div>
+
+      <section class="dashboard-section first">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">YOUR ORDERS</div>
+            <h2>Pesanan aktif</h2>
+          </div>
+        </div>
+        <div id="myBookings" class="booking-list"></div>
+      </section>
+
+      <section class="dashboard-section">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow">PAST EXPERIENCES</div>
+            <h2>Riwayat workshop</h2>
+          </div>
+        </div>
+        <div id="myHistory" class="booking-list"></div>
+      </section>
+
+    </div>
+
+    <aside class="dash-side">
+      <section class="panel-card profile-card" id="profil">
+        <div id="profileCard"></div>
+      </section>
+
+      <section class="panel-card info-card">
+        <h3>Aturan pemesanan</h3>
+        <ul>
+          <li>Maksimal 2 tiket per transaksi.</li>
+          <li>Pesanan yang belum dibayar akan kedaluwarsa dalam 24 jam.</li>
+          <li>E-ticket muncul di dashboard setelah pembayaran lunas.</li>
+        </ul>
+      </section>
+    </aside>
+
+  </div>
+</main>
+
+<!-- MODAL UBAH PROFIL -->
+<div class="modal-backdrop" id="profileModal">
+  <div class="modal">
+    <div class="modal-heading">
+      <div>
+        <div class="eyebrow">AKUN SAYA</div>
+        <h2>Ubah profil</h2>
+      </div>
+      <button type="button" class="modal-close" id="closeProfile">×</button>
+    </div>
+
+    <form id="profileForm" class="form-stack">
+      <label>Nama lengkap
+        <input id="profName" required minlength="3">
+      </label>
+
+      <label>Email
+        <input id="profEmail" readonly>
+      </label>
+
+      <label>Nomor WhatsApp
+        <input id="profPhone" required pattern="[0-9+ -]{9,16}">
+      </label>
+
+      <div class="form-note">
+        Isi bagian di bawah hanya jika ingin mengganti password.
+      </div>
+
+      <label>Password lama
+        <input id="profOldPass" type="password" autocomplete="current-password">
+      </label>
+
+      <label>Password baru
+        <input id="profNewPass" type="password" minlength="6" autocomplete="new-password">
+      </label>
+
+      <label>Konfirmasi password baru
+        <input id="profConfirmPass" type="password" autocomplete="new-password">
+      </label>
+
+      <div id="profileMessage" class="form-message"></div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="cancelProfile">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

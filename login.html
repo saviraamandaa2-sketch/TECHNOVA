@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk | TECHNOVA</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+
+<body data-page="login">
+
+  <header class="site-header">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">T</span>
+      TECH<span>NOVA</span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="index.html">Beranda</a>
+      <a href="events.html">Workshop</a>
+    </nav>
+  </header>
+
+  <main class="auth-layout">
+
+    <section class="auth-aside">
+      <div class="eyebrow">WELCOME TO THE NEXT LEVEL</div>
+
+      <h1>
+        One account.<br>
+        <span>More possibilities.</span>
+      </h1>
+
+      <p>
+        Masuk dan lanjutkan perjalanan belajar serta pengembangan kemampuan digitalmu bersama TECHNOVA.
+      </p>
+
+      <div class="auth-orbit">✳</div>
+    </section>
+
+    <section class="auth-card">
+
+      <div class="eyebrow">YOUR TECHNOVA ACCOUNT</div>
+
+      <h2>Masuk ke akun</h2>
+
+      <p>Silakan masuk untuk melanjutkan.</p>
+
+      <form id="loginForm" class="form-stack">
+
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input
+            type="email"
+            id="loginEmail"
+            placeholder="nama@email.com"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Masukkan password"
+            required
+          >
+          <a href="#" id="openForgot" class="forgot-link">Lupa password?</a>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit">
+          Masuk <span>↗</span>
+        </button>
+
+        <div id="loginMessage" class="form-message" aria-live="polite"></div>
+
+      </form>
+
+      <div class="auth-switch" id="registerPrompt">
+        Belum punya akun?
+        <a href="register.html">Daftar sebagai peserta</a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- MODAL LUPA PASSWORD -->
+  <div class="modal-backdrop" id="forgotModal">
+    <div class="modal">
+      <div class="modal-heading">
+        <div>
+          <div class="eyebrow">PEMULIHAN AKUN</div>
+          <h2>Lupa password</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeForgot" aria-label="Tutup">×</button>
+      </div>
+
+      <form id="forgotStep1" class="form-stack">
+        <p class="muted">Masukkan email akunmu dan nomor WhatsApp yang terdaftar. Admin memakai kode pemulihan.</p>
+        <label>Email
+          <input id="forgotEmail" type="email" required placeholder="nama@email.com">
+        </label>
+        <label>Nomor WhatsApp / kode pemulihan admin
+          <input id="forgotProof" required placeholder="08xxxxxxxxxx">
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelForgot">Batal</button>
+          <button type="submit" class="btn btn-primary">Verifikasi</button>
+        </div>
+      </form>
+
+      <form id="forgotStep2" class="form-stack" style="display:none">
+        <label>Password baru
+          <input id="forgotNew" type="password" required minlength="6" autocomplete="new-password" placeholder="Minimal 6 karakter">
+        </label>
+        <label>Konfirmasi password baru
+          <input id="forgotConfirm" type="password" required minlength="6" autocomplete="new-password" placeholder="Ulangi password baru">
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-outline" id="cancelForgot2">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan password</button>
+        </div>
+      </form>
+
+      <div id="forgotMessage" class="form-message" aria-live="polite"></div>
+    </div>
+  </div>
+
+</body>
+</html>

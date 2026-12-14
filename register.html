@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Akun | TECHNOVA</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body data-page="register">
+
+<header class="site-header">
+  <a class="brand" href="index.html">
+    <span class="brand-mark">T</span>TECH<span>NOVA</span>
+  </a>
+  <nav class="main-nav">
+    <a href="index.html">Beranda</a>
+    <a href="events.html">Workshop</a>
+    <a href="login.html">Masuk</a>
+  </nav>
+</header>
+
+<main class="auth-layout auth-layout-single">
+  <section class="auth-card register-card">
+    <div class="eyebrow">JOIN THE COMMUNITY</div>
+    <h2>Buat akun peserta</h2>
+    <p class="muted">
+      Satu akun untuk mendaftar dan mengelola seluruh tiket workshop.
+    </p>
+
+    <form id="registerForm" class="form-stack">
+      <label>
+        Nama lengkap
+        <input id="regName" required minlength="3"
+          placeholder="Nama sesuai identitas">
+      </label>
+
+      <label>
+        Email aktif
+        <input id="regEmail" type="email" required
+          placeholder="nama@email.com">
+      </label>
+
+      <label>
+        Nomor WhatsApp
+        <input id="regPhone" type="tel" required
+          pattern="[0-9+ -]{9,16}" placeholder="08xxxxxxxxxx">
+      </label>
+
+      <label>
+        Password
+        <input id="regPassword" type="password" required
+          minlength="6" placeholder="Minimal 6 karakter">
+      </label>
+
+      <label>
+        Konfirmasi password
+        <input id="regConfirm" type="password" required
+          minlength="6" placeholder="Ulangi password">
+      </label>
+
+      <label class="check-row">
+        <input type="checkbox" id="agreeTerms" required>
+        Saya menyetujui syarat pendaftaran TECHNOVA.
+      </label>
+
+      <button class="btn btn-primary btn-block" type="submit">
+        Buat akun ↗
+      </button>
+
+      <div id="registerMessage" class="form-message"
+        aria-live="polite"></div>
+    </form>
+
+    <div class="auth-switch">
+      Sudah punya akun?
+      <a href="login.html">Masuk di sini</a>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

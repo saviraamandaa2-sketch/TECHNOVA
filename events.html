@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshop | TECHNOVA</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+
+<body data-page="events">
+
+<header class="site-header">
+  <a class="brand" href="participant.html">
+    <span class="brand-mark">T</span>TECH<span>NOVA</span>
+  </a>
+
+  <button class="menu-toggle" aria-label="Buka menu">☰</button>
+
+  <!-- Isi menu dibuat otomatis oleh app.js -->
+  <nav class="main-nav"></nav>
+</header>
+
+<main class="wrap page-main">
+
+  <div class="page-intro">
+    <div class="eyebrow">EXPLORE & LEARN</div>
+    <h1>
+      Temukan workshop<br>
+      <span>berikutnya.</span>
+    </h1>
+    <p>
+      Pilih pengalaman belajar yang sesuai dengan minat
+      dan levelmu.
+    </p>
+  </div>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <span>⌕</span>
+      <input
+        id="eventSearch"
+        type="search"
+        placeholder="Cari workshop atau topik..."
+      >
+    </div>
+
+    <select id="categoryFilter" aria-label="Filter kategori">
+      <option value="all">Semua kategori</option>
+      <option>Web Development</option>
+      <option>UI/UX Design</option>
+      <option>Data & AI</option>
+      <option>Digital Marketing</option>
+      <option>Cyber Security</option>
+    </select>
+
+    <select id="statusFilter" aria-label="Filter status">
+      <option value="all">Semua status</option>
+      <option value="open">Pendaftaran dibuka</option>
+      <option value="full">Tiket habis</option>
+    </select>
+  </div>
+
+  <div class="results-line">
+    <span id="eventCount">Memuat...</span>
+  </div>
+
+  <div id="allEvents" class="event-grid event-grid-wide"></div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="participant.html">
+      <span class="brand-mark">T</span>TECH<span>NOVA</span>
+    </a>
+
+    <span>© 2026 TECHNOVA</span>
+
+    <a href="login.html">Dashboard saya ↗</a>
+  </div>
+</footer>
+
+</body>
+</html>

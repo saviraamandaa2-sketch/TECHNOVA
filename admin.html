@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | TECHNOVA</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+
+<body data-page="admin">
+
+<aside class="admin-sidebar">
+  <a class="brand" href="admin.html">
+    <span class="brand-mark">T</span>TECH<span>NOVA</span>
+  </a>
+
+  <div class="side-label">WORKSPACE</div>
+
+  <a class="side-link active" href="#overview"
+     data-admin-tab="overview">▦ Overview</a>
+
+  <a class="side-link" href="#events"
+     data-admin-tab="events">◈ Kelola workshop</a>
+
+  <a class="side-link" href="#bookings"
+     data-admin-tab="bookings">▤ Pesanan peserta</a>
+
+  <a class="side-link" href="#settings"
+     data-admin-tab="settings">⚙ Pengaturan</a>
+
+  <div class="sidebar-bottom">
+    <div class="admin-mini">
+      ADMINISTRATOR<br>
+      <b>TECHNOVA Control</b>
+    </div>
+    <button id="adminLogout" class="side-logout">
+      Keluar ↗
+    </button>
+  </div>
+</aside>
+
+<main class="admin-main">
+
+  <header class="admin-topbar">
+    <div>
+      <span class="eyebrow">ADMIN CONSOLE</span>
+      <h1 id="adminPageTitle">Overview</h1>
+    </div>
+
+    <div class="header-user">
+      <span class="admin-online"><i></i> Admin aktif</span>
+    </div>
+  </header>
+
+  <!-- OVERVIEW -->
+  <section class="admin-panel active" id="panel-overview">
+    <div class="admin-welcome">
+      <div>
+        <h2>Ringkasan aktivitas</h2>
+        <p>Pantau workshop dan pendaftaran TECHNOVA.</p>
+      </div>
+      <button class="btn btn-primary" data-open-event-modal>
+        + Buat workshop
+      </button>
+    </div>
+
+    <div class="summary-grid four" id="adminStats"></div>
+
+    <div class="admin-content-grid">
+      <section class="panel-card">
+        <div class="panel-heading">
+          <h3>Workshop terbaru</h3>
+          <button class="text-button" data-admin-tab="events">
+            Lihat semua ↗
+          </button>
+        </div>
+        <div id="overviewEvents"></div>
+      </section>
+
+      <section class="panel-card">
+        <div class="panel-heading">
+          <h3>Pesanan terbaru</h3>
+          <button class="text-button" data-admin-tab="bookings">
+            Lihat semua ↗
+          </button>
+        </div>
+        <div id="overviewBookings"></div>
+      </section>
+    </div>
+  </section>
+
+  <!-- KELOLA WORKSHOP -->
+  <section class="admin-panel" id="panel-events">
+    <div class="panel-toolbar">
+      <div>
+        <h2>Kelola workshop</h2>
+          <p>Buat dan atur jadwal, kuota, serta flyer setiap workshop.</p>
+      </div>
+
+      <button class="btn btn-primary" data-open-event-modal>
+        + Buat workshop
+      </button>
+    </div>
+
+    <div id="adminEvents" class="admin-event-list"></div>
+  </section>
+
+  <!-- PESANAN -->
+  <section class="admin-panel" id="panel-bookings">
+    <div class="panel-toolbar">
+      <div>
+        <h2>Pesanan peserta</h2>
+        <p>
+          Pantau pembayaran peserta dan konfirmasi
+          pesanan yang sudah lunas.
+        </p>
+      </div>
+
+      <select id="bookingFilter">
+        <option value="all">Semua status</option>
+        <option value="pending">Menunggu pembayaran</option>
+        <option value="approved">Lunas</option>
+        <option value="rejected">Ditolak</option>
+        <option value="expired">Kedaluwarsa</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Peserta</th>
+            <th>Workshop</th>
+            <th>Tiket</th>
+            <th>Pembayaran</th>
+            <th>Status</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="adminBookingRows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PENGATURAN -->
+  <section class="admin-panel" id="panel-settings">
+    <div class="panel-toolbar">
+      <div>
+        <h2>Pengaturan sistem</h2>
+        <p>Aturan sistem yang berlaku untuk seluruh workshop.</p>
+      </div>
+    </div>
+
+    <div class="settings-card">
+      <div>
+        <b>Masa reservasi</b>
+        <p>
+          Reservasi menunggu pembayaran akan kedaluwarsa
+          setelah 24 jam.
+        </p>
+      </div>
+      <span class="setting-value">24 jam</span>
+    </div>
+
+    <div class="settings-card">
+      <div>
+        <b>Status event otomatis</b>
+        <p>
+          Event berubah menjadi selesai saat waktu akhir
+          kegiatan tercapai.
+        </p>
+      </div>
+      <span class="setting-value">Aktif</span>
+    </div>
+  </section>
+
+</main>
+
+<!-- MODAL TAMBAH / EDIT WORKSHOP -->
+<div class="modal-backdrop" id="eventModal">
+  <div class="modal modal-large">
+
+    <div class="modal-heading">
+      <div>
+        <div class="eyebrow">EVENT MANAGEMENT</div>
+        <h2 id="eventModalTitle">Buat workshop baru</h2>
+      </div>
+      <button class="modal-close" data-close-modal>×</button>
+    </div>
+
+    <form id="eventForm" class="form-grid">
+
+      <input type="hidden" id="eventId">
+
+      <label class="span-2">
+        Nama workshop
+        <input id="eventTitle" required>
+      </label>
+
+      <label>
+        Kategori
+        <select id="eventCategory">
+          <option>Web Development</option>
+          <option>UI/UX Design</option>
+          <option>Data & AI</option>
+          <option>Digital Marketing</option>
+          <option>Cyber Security</option>
+        </select>
+      </label>
+
+      <label>
+        Level
+        <select id="eventLevel">
+          <option>Beginner</option>
+          <option>Intermediate</option>
+          <option>Advanced</option>
+        </select>
+      </label>
+
+      <label>
+        Format kegiatan
+        <select id="eventFormat">
+          <option value="offline">Tatap muka (offline)</option>
+          <option value="online">Online</option>
+        </select>
+      </label>
+
+      <label>
+        Lokasi / platform
+        <input id="eventLocation" required>
+      </label>
+
+      <label class="span-2" id="meetingLinkWrap" style="display:none">
+        Tautan meeting (opsional)
+        <input id="eventMeetingLink" type="url" placeholder="https://meet.google.com/...">
+      </label>
+
+            <label class="span-2">
+        Tanggal kegiatan
+        <input id="eventDate" type="date" required>
+      </label>
+
+      <label>
+        Waktu mulai
+        <input id="eventStart" type="time" required>
+      </label>
+
+      <label>
+        Waktu selesai
+        <input id="eventEnd" type="time" required>
+      </label>
+
+      <label>
+        Harga tiket (Rp)
+        <input id="eventPrice" type="number" min="0" value="75000" required>
+      </label>
+
+      <label>
+        Kuota peserta
+        <input id="eventCapacity" type="number" min="1" max="500" value="30" required>
+      </label>
+
+      <label>
+        Nama pemateri (beserta gelar)
+        <input id="eventSpeaker" required>
+      </label>
+
+      <label>
+        Jabatan / bidang
+        <input id="eventSpeakerRole">
+      </label>
+
+      <label class="span-2">
+        Deskripsi
+        <textarea id="eventDescription" rows="3" required></textarea>
+      </label>
+
+      <div class="span-2 rundown-editor">
+        <div class="rundown-head">
+          <b>Rundown kegiatan</b>
+          <button type="button" class="btn btn-outline btn-small" id="addRundownRow">+ Tambah sesi</button>
+        </div>
+        <div id="rundownRows"></div>
+      </div>
+
+      <div class="span-2 flyer-upload">
+        <div class="flyer-upload-head">
+          <b>Flyer workshop</b>
+          <small>Format JPG atau PNG, rasio 4:5 (1080 × 1350 px). Jika dikosongkan, flyer dibuat otomatis.</small>
+        </div>
+        <div class="flyer-upload-body">
+          <div id="flyerPreview" class="flyer-preview"></div>
+          <div class="flyer-upload-actions">
+            <label class="btn btn-outline btn-small" for="eventFlyerFile">Pilih gambar</label>
+            <input type="file" id="eventFlyerFile" accept="image/*" hidden>
+            <button type="button" class="btn btn-outline btn-small" id="removeFlyerBtn">Hapus flyer</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-actions span-2">
+        <button type="button" class="btn btn-outline"
+          data-close-modal>Batal</button>
+
+        <button type="submit" class="btn btn-primary">
+          Simpan workshop
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<!-- MODAL EDIT PESERTA -->
+<div class="modal-backdrop" id="editBookingModal">
+  <div class="modal">
+
+    <div class="modal-heading">
+      <h2>Edit data peserta</h2>
+      <button class="modal-close" data-close-booking-modal>×</button>
+    </div>
+
+    <form id="editBookingForm" class="form-stack">
+
+      <input type="hidden" id="editBookingId">
+
+      <label>
+        Nama peserta
+        <input id="editParticipantName" required>
+      </label>
+
+      <label>
+        Email
+        <input id="editParticipantEmail" type="email" required>
+      </label>
+
+      <label>
+        Nomor WhatsApp
+        <input id="editParticipantPhone" required>
+      </label>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline"
+          data-close-booking-modal>Batal</button>
+
+        <button class="btn btn-primary">
+          Simpan perubahan
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+</body>
+</html>
