@@ -65,12 +65,27 @@
 
         <div class="form-group">
           <label for="loginPassword">Password</label>
-          <input
-            type="password"
-            id="loginPassword"
-            placeholder="Masukkan password"
-            required
-          >
+          <div style="position:relative; width:100%;">
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="Masukkan password"
+              required
+              style="width:100%; padding-right:48px; box-sizing:border-box;"
+            >
+            <button
+              type="button"
+              id="toggleLoginPassword"
+              aria-label="Tampilkan password"
+              aria-pressed="false"
+              style="position:absolute; right:12px; top:50%; transform:translateY(-50%); border:0; background:transparent; padding:6px; cursor:pointer; color:inherit; display:flex; align-items:center;"
+            >
+              <svg id="loginPasswordEye" xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
           <a href="#" id="openForgot" class="forgot-link">Lupa password?</a>
         </div>
 
@@ -132,6 +147,26 @@
       <div id="forgotMessage" class="form-message" aria-live="polite"></div>
     </div>
   </div>
+
+
+  <script>
+    (function () {
+      const passwordInput = document.getElementById("loginPassword");
+      const toggleButton = document.getElementById("toggleLoginPassword");
+      const eyeIcon = document.getElementById("loginPasswordEye");
+      if (!passwordInput || !toggleButton || !eyeIcon) return;
+
+      toggleButton.addEventListener("click", function () {
+        const showing = passwordInput.type === "password";
+        passwordInput.type = showing ? "text" : "password";
+        toggleButton.setAttribute("aria-label", showing ? "Sembunyikan password" : "Tampilkan password");
+        toggleButton.setAttribute("aria-pressed", String(showing));
+        eyeIcon.innerHTML = showing
+          ? '<path d="M3 3l18 18"></path><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"></path><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a15.7 15.7 0 0 1-3.1 3.8"></path><path d="M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10.8 10.8 0 0 0 4-.8"></path>'
+          : '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"></path><circle cx="12" cy="12" r="3"></circle>';
+      });
+    })();
+  </script>
 
 </body>
 </html>
